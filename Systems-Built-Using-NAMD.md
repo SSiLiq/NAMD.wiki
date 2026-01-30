@@ -90,3 +90,57 @@ These files will be used in the next stage, where the peptide will be placed ins
    https://www.ks.uiuc.edu/Training/Tutorials/namd/namd-tutorial-win-html/node24.html
 3. VMD Molefacture Tutorial  
    https://www.ks.uiuc.edu/Training/Tutorials/vmd-molefacture/tutorial-Molefacture.pdf
+
+
+# Membrane (Using CHARMM-GUI)
+
+To understand the use of lipid bilayers in computational systems containing peptides, some references are extremely important¹. After reviewing this literature, the reasons for using **model membranes** become clear and help support the details discussed later in the **System Assembly Protocol**.
+
+The website used for lipid bilayer construction is **CHARMM-GUI**, which allows the building of both simple and complex membrane systems. The platform provides a wide variety of lipids parameterized in **all-atom resolution**, facilitating model generation and offering a detailed description of the system of interest.
+
+CHARMM-GUI provides a detailed tutorial for the **Membrane Only System** workflow, which is the method used here to create a simulation box containing **lipid bilayers, water, and ions**:  
+https://charmm-gui.org/?doc=tutorial&project=membrane&chapter=membrane_cpr1&sub=intro
+
+Additional details and precautions will be discussed throughout the protocol, along with links to complementary tutorials when necessary. When accessing the following link:  
+https://www.charmm-gui.org/?doc=input/membrane.bilayer#  
+you will be directed to the main Membrane Builder page and should proceed as described below.
+
+---
+
+### System Preparation in CHARMM-GUI
+
+After defining the desired membrane composition and system parameters, CHARMM-GUI will automatically prepare the selected system.  
+At this stage, **no user interaction is required** — simply wait until the system generation process is completed.
+
+---
+
+### Downloading and Choosing the System Files
+
+After downloading and extracting the compressed file, two system options will be available:
+
+- **Step6.6 files**  
+  In this option, the membrane system has already undergone **pre-energy minimization**. These files can be used directly to continue the simulation workflow.
+
+- **Step5 `.pdb` and `.psf` files**  
+  Using these files requires **additional energy minimization and equilibration time**, since the system has not yet been relaxed.
+
+For energy minimization, use the **`em.conf`** configuration file.
+
+---
+
+### Energy Minimization and Equilibration
+
+Finally, perform the **energy minimization** and **equilibration** of the system using the configuration scripts:
+
+- `em.conf`
+- `md_eq.conf`
+
+These files will be provided at a later stage.
+
+---
+
+### References
+
+1. Membrane Biology – LibreTexts - https://phys.libretexts.org/Courses/University_of_California_Davis/Biophysics_241%3A_Membrane_Biology
+2. Lipid Molecules – Phospholipids - https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/General_Biology_(Boundless)/03%3A_Biological_Macromolecules/3.05%3A_Lipid_Molecules_-_Phospholipids
+3. Molecular Modeling of Membranes - https://doi.org/10.1007/978-1-4939-1465-4_4
