@@ -1,12 +1,10 @@
-# Systems Built Using NAMD
+> > Dr. Alexandre S. de Araujo has extensive experience in building and simulating **all-atom molecular dynamics systems**. Based on this expertise, we will share **basic tutorials**, as well as **scripts developed by the group**, including **analysis scripts** for systems built using **NAMD**.
 
-Dr. Alexandre S. de Araujo has extensive experience in building and simulating **all-atom molecular dynamics systems**. Based on this expertise, we will share **basic tutorials**, as well as **scripts developed by the group**, including **analysis scripts** for systems built using **NAMD**.
+> > Each step will include **comments and detailed explanations** that are important for specific types of systems. If you have any questions or suggestions, please feel free to contact us.
 
-Each step will include **comments and detailed explanations** that are important for specific types of systems. If you have any questions or suggestions, please feel free to contact us.
+> > Let's get started!
 
-Let's get started!
-
-## Peptides (Construction Using NAMD 1.9.3)
+# Peptides (Construction Using NAMD 1.9.3)
 
 To understand peptide construction, it is essential to be familiar with two types of files:
 
