@@ -133,8 +133,8 @@ After building the membrane system, it is necessary to perform **energy minimiza
 
 At this stage, example configuration scripts are typically used, such as:
 
-- `em.conf` — energy minimization 
-- `md_eq.conf` — equilibration
+- `em.conf` — energy minimization (https://github.com/SSiLiq/NAMD/blob/main/em.conf)
+- `md_eq.conf` — equilibration (https://github.com/SSiLiq/NAMD/blob/main/md_eq.conf)
 
 These configuration files define general simulation parameters, including force field settings, boundary conditions, constraints, and basic run controls. The specific values and protocols may vary depending on the membrane composition, system size, and simulation goals.
 
