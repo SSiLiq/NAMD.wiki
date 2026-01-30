@@ -127,15 +127,18 @@ After downloading and extracting the compressed file, two system options will be
 For energy minimization, use the **`em.conf`** configuration file.
 
 ---
-
 ### Energy Minimization and Equilibration
 
-Finally, perform the **energy minimization** and **equilibration** of the system using the configuration scripts:
+After building the membrane system, it is necessary to perform **energy minimization** followed by **equilibration** to relax the system and remove unfavorable contacts introduced during system assembly.
 
-- `em.conf`
-- `md_eq.conf`
+At this stage, example configuration scripts are typically used, such as:
 
-These files will be provided at a later stage.
+- `em.conf` — energy minimization 
+- `md_eq.conf` — equilibration
+
+These configuration files define general simulation parameters, including force field settings, boundary conditions, constraints, and basic run controls. The specific values and protocols may vary depending on the membrane composition, system size, and simulation goals.
+
+In this context, the scripts serve as **generic templates** for membrane-only systems and can be adapted as needed for different setups. More detailed explanations of these files and parameter choices will be provided in dedicated sections of the documentation.
 
 ---
 
