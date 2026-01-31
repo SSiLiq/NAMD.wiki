@@ -1,12 +1,10 @@
-<center>
-
-This workflow utilizes **NAMD (version 2.13 - CUDA)** and **VMD (version 1.9.3)**. Any exceptions or the use of alternative versions will be explicitly noted throughout the documentation.
-
-Each step contains **detailed comments and essential explanations** tailored for specific molecular systems.
-
-### Let's get started!
-
-</center>
+<p align="center">
+This workflow utilizes <b>NAMD (version 2.13 - CUDA)</b> and <b>VMD (version 1.9.3)</b>. Any exceptions or the use of alternative versions will be explicitly noted throughout the documentation.
+<br><br>
+Each step contains <b>detailed comments and essential explanations</b> tailored for specific molecular systems.
+<br><br>
+<b>Let's get started!</b>
+</p>
 
 # Peptides (Construction Using NAMD 1.9.3)
 
