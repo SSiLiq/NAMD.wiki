@@ -6,7 +6,7 @@ Each step contains <b>detailed comments and essential explanations</b> tailored 
 <b>Let's get started!</b>
 </p>
 
-# Peptides (Construction Using NAMD 1.9.3)
+# Peptides (VMD - version 1.9.3)
 
 To understand peptide construction, it is essential to be familiar with two types of files:
 
@@ -149,3 +149,10 @@ In this context, the scripts serve as **generic templates** for membrane-only sy
 1. Membrane Biology – LibreTexts - https://phys.libretexts.org/Courses/University_of_California_Davis/Biophysics_241%3A_Membrane_Biology
 2. Lipid Molecules – Phospholipids - https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/General_Biology_(Boundless)/03%3A_Biological_Macromolecules/3.05%3A_Lipid_Molecules_-_Phospholipids
 3. Molecular Modeling of Membranes - https://doi.org/10.1007/978-1-4939-1465-4_4
+
+---
+
+# Box Creation (VMD - version 1.9.3)
+. 
+.
+.
