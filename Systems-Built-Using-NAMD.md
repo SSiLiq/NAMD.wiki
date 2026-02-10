@@ -86,12 +86,9 @@ These files will be used in the next stage, where the peptide will be placed ins
 
 ### References
 
-1. NAMD Tutorial – PSF Generation  
-   https://www.ks.uiuc.edu/Training/Tutorials/namd/namd-tutorial-win-html/node23.html
-2. NAMD Tutorial – Terminal Patches  
-   https://www.ks.uiuc.edu/Training/Tutorials/namd/namd-tutorial-win-html/node24.html
-3. VMD Molefacture Tutorial  
-   https://www.ks.uiuc.edu/Training/Tutorials/vmd-molefacture/tutorial-Molefacture.pdf
+1.https://www.ks.uiuc.edu/Training/Tutorials/namd/namd-tutorial-win-html/node23.html
+2.https://www.ks.uiuc.edu/Training/Tutorials/namd/namd-tutorial-win-html/node24.html
+3.https://www.ks.uiuc.edu/Training/Tutorials/vmd-molefacture/tutorial-Molefacture.pdf
 
 
 # Membrane (Using CHARMM-GUI)
@@ -146,9 +143,9 @@ In this context, the scripts serve as **generic templates** for membrane-only sy
 
 ### References
 
-1. Membrane Biology – LibreTexts - https://phys.libretexts.org/Courses/University_of_California_Davis/Biophysics_241%3A_Membrane_Biology
-2. Lipid Molecules – Phospholipids - https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/General_Biology_(Boundless)/03%3A_Biological_Macromolecules/3.05%3A_Lipid_Molecules_-_Phospholipids
-3. Molecular Modeling of Membranes - https://doi.org/10.1007/978-1-4939-1465-4_4
+1.https://phys.libretexts.org/Courses/University_of_California_Davis/Biophysics_241%3A_Membrane_Biology
+2.https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/General_Biology_(Boundless)/03%3A_Biological_Macromolecules/3.05%3A_Lipid_Molecules_-_Phospholipids
+3.https://doi.org/10.1007/978-1-4939-1465-4_4
 
 ---
 
