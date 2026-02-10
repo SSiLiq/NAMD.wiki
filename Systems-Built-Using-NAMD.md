@@ -152,7 +152,239 @@ In this context, the scripts serve as **generic templates** for membrane-only sy
 
 ---
 
-# Box Creation (VMD - version 1.9.3)
-. 
-.
-.
+# Box Creation (VMD - Version 1.9.3)
+
+This protocol describes the procedure for assembling a peptide–lipid bilayer system using VMD, including positioning, merging, solvation, ionization, and system validation.
+
+---
+
+## Required Input Files
+
+The following input files are required:
+
+- **Lipid membrane:** `.psf` and `.pdb`
+- **Peptide:** `.pdb`
+
+The peptide must be positioned at the desired distance and orientation relative to the lipid bilayer prior to system assembly. After positioning, a new peptide PDB file must be saved.
+
+---
+
+## Workflow Options
+
+Two alternative workflows can be used.
+
+### Using the Complete CHARMM-GUI System (With Water and Ions)
+
+- Skip **Step III**
+- Proceed directly to **Step IV**
+
+### Using a Dry Membrane System (Without Water and Ions)
+
+- Follow all steps described below
+
+---
+
+All steps may be automated using the `new-system.sh` script, which is designed for peptide–membrane systems without water and ions and can be adapted as needed.
+
+---
+
+## Step I – Saving the Peptide in the New Position
+
+Load the peptide and membrane files into VMD.
+
+> **Tip:** For better visualization, change the peptide representation to **Cartoon** in the *Graphical Representations* panel.
+
+---
+
+### Translation
+
+```tcl
+set sel [atomselect top "protein"]
+$sel moveby {x.xx y.yy z.zz}
+```
+
+Replace `x.xx`, `y.yy`, and `z.zz` with the desired displacement values.
+
+---
+
+### Rotation (If Required)
+
+```tcl
+set sel [atomselect top "protein"]
+set matrix [transaxis X]   ;# or Y or Z
+$sel move $matrix
+```
+
+---
+
+### Save the Repositioned Peptide
+
+```tcl
+$sel writepdb new-posit.pdb
+```
+
+Close VMD after saving the file.
+
+---
+
+## Step II – Merging Peptide and Membrane
+
+Reopen VMD without loading any molecules.
+
+TopoTools is used to merge the peptide and membrane systems.
+
+---
+
+### Load Molecules
+
+```tcl
+set midlist {}
+
+set mol [mol new peptide.psf waitfor all]
+mol addfile new-posit.pdb
+lappend midlist $mol
+
+set mol [mol new membrane.psf waitfor all]
+mol addfile membrane.pdb
+lappend midlist $mol
+```
+
+---
+
+### Merge Systems
+
+```tcl
+set mol [::TopoTools::mergemols $midlist]
+
+animate write psf merge.psf $mol
+animate write pdb merge.pdb $mol
+```
+
+---
+
+### Generated Files
+
+- `merge.psf`
+- `merge.pdb`
+
+---
+
+## Step III – Solvation
+
+Close and reopen VMD.
+
+Navigate to:
+
+```text
+Extensions → Modeling → Add Solvation Box
+```
+
+---
+
+### Solvation Settings
+
+- **PSF:** `merge.psf`
+- **PDB:** `merge.pdb`
+- **Segment ID Prefix:** `WT`
+- **Boundary:** `2.4 Å`
+
+#### Box Size
+
+- **X and Y:** According to membrane dimensions
+- **Z:** Large enough to cover the peptide with at least `10 Å` of water above it
+
+Run the solvation procedure to generate the hydrated system.
+
+---
+
+## Step IV – Water Removal and Ion Addition
+
+### Removal of Overlapping Water Molecules
+
+It is critical to remove water molecules that overlap with the peptide to avoid steric clashes, which may prevent proper energy minimization.
+
+```tcl
+set tudo [atomselect top "not same residue as water within 2.0 of protein"]
+$tudo writepdb system.pdb
+$tudo writepsf system.psf
+```
+
+This removes water molecules within `2 Å` of the peptide.
+
+---
+
+### Ion Addition
+
+Open:
+
+```text
+Extensions → Add Ions
+```
+
+Select:
+
+- **PSF:** `system.psf`
+- **PDB:** `system.pdb`
+- Enable **Neutralize**
+- Set NaCl concentration (e.g., `150 mM`)
+
+Run Autoionize to neutralize the system and add ions.
+
+---
+
+### Verification of Water at x = 0
+
+After ionization, water molecules may be replaced by ions, potentially creating artifacts at `x = 0`. This must be verified and corrected.
+
+```tcl
+set sel [atomselect top "not (same residue as water and x=0)"]
+$sel writepdb new.pdb
+$sel writepsf new.psf
+```
+
+These files will be used for subsequent simulation steps.
+
+---
+
+## Additional Details
+
+### Simulation Box Dimensions
+
+Box dimensions are required for both minimization and equilibration stages.
+
+To calculate water box properties:
+
+```tcl
+set sel [atomselect top water]
+measure center $sel
+measure minmax $sel
+```
+
+These values should be recorded for simulation input files.
+
+---
+
+### Restraint File for Energy Minimization
+
+During minimization, backbone atoms of the peptide should be restrained with a stronger force constant to prevent structural distortions. These restraints are removed in later stages.
+
+Generate a restraint PDB file as follows:
+
+```tcl
+set back [atomselect top backbone]
+set tudo [atomselect top all]
+
+$tudo set beta 0.0
+$back set beta 1.0
+
+$tudo writepdb restraint.pdb
+```
+
+Atoms with `beta = 1.0` will be restrained.
+
+---
+
+## References
+
+1. https://sites.google.com/site/akohlmey/software/topotools  
+2. https://www.ks.uiuc.edu/Research/vmd/plugins/topotools/
